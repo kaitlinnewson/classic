@@ -284,6 +284,19 @@
 				</div>
 			{/if}
 
+			{* Article number *}
+			{if $publication->getData('articleNumber')}
+				<div class="article_number">
+					<span class="article_number_label">
+						{capture assign=translatedArticleNumber}{translate key="submission.articleNumber"}{/capture}
+						{translate key="semicolon" label=$translatedArticleNumber}
+					</span>
+					<span class="article_number_value">
+						{$publication->getData('articleNumber')|escape}
+					</span>
+				</div>
+			{/if}
+
 			{* Publication & update dates; previous versions *}
 			{if $publication->getData('datePublished')}
         		<p>

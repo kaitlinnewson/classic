@@ -115,6 +115,9 @@ class ClassicThemePlugin extends ThemePlugin
         Hook::add('TemplateManager::display', [$this, 'hasAuthorsInfo']);
         // Display journal summary on the homepage
         Hook::add('TemplateManager::display', [$this, 'homepageJournalSummary']);
+
+        // Give the Vue components on the article page the theme's button and form styles
+        Hook::add('TemplateManager::display', [$this, 'addVueComponentStyles']);
     }
 
     /** @see ThemePlugin::saveOption */
@@ -253,5 +256,26 @@ class ClassicThemePlugin extends ThemePlugin
         $templateMgr->assign([
             'showJournalSummary' => $this->getOption('journalSummary'),
         ]);
+    }
+
+    /**
+     * Give the Vue components on the article page the theme's button and form styles
+     *
+     * @param string $hookName TemplateManager::display
+     * @param array $args [TemplateManager, string $template, ?string $output]
+     */
+    public function addVueComponentStyles(string $hookName, array $args): bool
+    {
+        if ($args[1] === 'frontend/pages/article.tpl') {
+            $args[0]->addVueComponentStyles([
+                'PkpCommentsNewSubmit' => ['root' => 'btn btn-primary mt-2'],
+                'PkpCommentsNewInput' => ['PkpTextarea' => ['element' => 'form-control', 'label' => 'visually-hidden']],
+                'PkpCommentsLogInto' => ['root' => 'btn btn-primary'],
+                'PkpCommentsShowMore' => ['root' => 'btn btn-secondary'],
+                'PkpCommentReportDialogReasonInput' => ['PkpTextarea' => ['element' => 'form-control']],
+                'PkpDialog' => ['PkpButton' => ['root' => 'btn btn-secondary']],
+            ]);
+        }
+        return Hook::CONTINUE;
     }
 }

@@ -560,6 +560,14 @@
 				</div>
 			{/if}
 
+			{* Public comments *}
+			{if $enablePublicComments}
+				<div class="item public_comments" id="public-comments" data-vue-root>
+					<h3 class="label">{translate key="manager.userComment.comments"}</h3>
+					<pkp-comments v-bind='{$userCommentsInitConfig|json_encode}'></pkp-comments>
+				</div>
+			{/if}
+
 		</div><!-- .article_abstract_block -->
 	</div><!-- .row -->
 
